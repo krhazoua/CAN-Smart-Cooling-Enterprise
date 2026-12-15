@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "author": "CAN Smart Cooling – ENSAM Casablanca",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 10,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": 210,
+      "left": 325,
+      "attrs": {
+        "temperature": "25"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "loss",
+      "top": -125,
+      "left": 5,
+      "attrs": {
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sensor",
+      "top": -125,
+      "left": 155,
+      "attrs": {
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "normal",
+      "top": -155,
+      "left": 315,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r0",
+      "top": -70,
+      "left": 315,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "cooling",
+      "top": -155,
+      "left": 390,
+      "attrs": {
+        "color": "yellow",
+        "label": "COOLING"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -70,
+      "left": 390,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alarm",
+      "top": -155,
+      "left": 465,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -70,
+      "left": 465,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": -155,
+      "left": 540,
+      "attrs": {
+        "color": "blue",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -70,
+      "left": 540,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "bmp1:VCC",
+      "uno:3.3V",
+      "red",
+      []
+    ],
+    [
+      "bmp1:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp1:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "bmp1:SCL",
+      "uno:A5",
+      "blue",
+      []
+    ],
+    [
+      "loss:1",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "loss:2",
+      "uno:2",
+      "orange",
+      []
+    ],
+    [
+      "sensor:1",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sensor:2",
+      "uno:3",
+      "purple",
+      []
+    ],
+    [
+      "uno:5",
+      "r0:1",
+      "green",
+      []
+    ],
+    [
+      "r0:2",
+      "normal:A",
+      "green",
+      []
+    ],
+    [
+      "normal:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:6",
+      "r1:1",
+      "yellow",
+      []
+    ],
+    [
+      "r1:2",
+      "cooling:A",
+      "yellow",
+      []
+    ],
+    [
+      "cooling:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:7",
+      "r2:1",
+      "red",
+      []
+    ],
+    [
+      "r2:2",
+      "alarm:A",
+      "red",
+      []
+    ],
+    [
+      "alarm:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "r3:1",
+      "blue",
+      []
+    ],
+    [
+      "r3:2",
+      "fan:A",
+      "blue",
+      []
+    ],
+    [
+      "fan:C",
+      "uno:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
